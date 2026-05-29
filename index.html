@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MoonLight Events</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* Animated Background */
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:
+      radial-gradient(circle at top left,#7f5cff44,transparent 30%),
+      radial-gradient(circle at bottom right,#00d9ff33,transparent 30%),
+      radial-gradient(circle at center,#ff00aa22,transparent 35%);
+      z-index:-2;
+      animation:bgmove 8s linear infinite alternate;
+    }
+
+    @keyframes bgmove{
+      0%{
+        transform:scale(1);
+      }
+      100%{
+        transform:scale(1.08);
+      }
+    }
+
+    /* Floating Particles */
+
+    .particles{
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:-1;
+      overflow:hidden;
+    }
+
+    .particles span{
+      position:absolute;
+      width:4px;
+      height:4px;
+      background:white;
+      border-radius:50%;
+      opacity:0.5;
+      animation:float 15s linear infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+      100%{
+        transform:translateY(-10vh) scale(1);
+      }
+    }
+
+    /* NAVBAR SMALL */
+
+    nav{
+      position:fixed;
+      top:15px;
+      left:50%;
+      transform:translateX(-50%);
+      width:92%;
+      max-width:1050px;
+      padding:10px 25px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(14px);
+      border-radius:60px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    nav h1{
+      font-size:1.2rem;
+      font-weight:700;
+      background:linear-gradient(to right,#ffffff,#00d9ff,#7f5cff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav ul{
+      display:flex;
+      gap:18px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      font-size:0.9rem;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00d9ff;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 8%;
+    }
+
+    .hero-content{
+      max-width:850px;
+    }
+
+    .hero h2{
+      font-size:5rem;
+      line-height:1.1;
+      font-weight:800;
+      margin-bottom:20px;
+
+      background:linear-gradient(to right,#fff,#00d9ff,#7f5cff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      font-size:1.1rem;
+      color:#d5d5d5;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .btns{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      display:inline-block;
+    }
+
+    .primary{
+      background:linear-gradient(45deg,#7f5cff,#00d9ff);
+      color:white;
+      box-shadow:0 0 25px #00d9ff55;
+    }
+
+    .secondary{
+      border:1px solid rgba(255,255,255,0.1);
+      background:rgba(255,255,255,0.05);
+      color:white;
+      backdrop-filter:blur(10px);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.03);
+    }
+
+    /* COMMON */
+
+    section{
+      padding:90px 8%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:3rem;
+      margin-bottom:60px;
+      font-weight:700;
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.25);
+    }
+
+    /* SERVICES */
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+    }
+
+    .service{
+      padding:35px 25px;
+      text-align:center;
+      transition:0.4s;
+    }
+
+    .service:hover{
+      transform:translateY(-10px);
+    }
+
+    .service i{
+      font-size:3rem;
+      color:#00d9ff;
+      margin-bottom:20px;
+    }
+
+    .service h3{
+      margin-bottom:15px;
+      font-size:1.4rem;
+    }
+
+    .service p{
+      color:#d0d0d0;
+      line-height:1.7;
+      font-size:0.95rem;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      border-radius:25px;
+      transition:0.4s;
+      border:2px solid rgba(255,255,255,0.08);
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    /* REVIEWS */
+
+    .reviews{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .review{
+      padding:30px;
+    }
+
+    .stars{
+      color:gold;
+      margin-bottom:12px;
+      font-size:1.2rem;
+    }
+
+    /* CONTACT */
+
+    .contact-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    .info{
+      padding:35px;
+    }
+
+    .info h3{
+      font-size:2rem;
+      margin-bottom:25px;
+    }
+
+    .info p{
+      margin-bottom:15px;
+      color:#d9d9d9;
+      line-height:1.7;
+    }
+
+    iframe{
+      width:100%;
+      height:100%;
+      min-height:400px;
+      border:none;
+      border-radius:25px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#bdbdbd;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:65px;
+      height:65px;
+      border-radius:50%;
+      background:#25D366;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-size:2rem;
+      text-decoration:none;
+      z-index:999;
+      box-shadow:0 0 25px #25d36688;
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.1);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      nav{
+        padding:10px 18px;
+      }
+
+      nav ul{
+        gap:12px;
+      }
+
+      nav ul li a{
+        font-size:0.8rem;
+      }
+
+      .hero h2{
+        font-size:3rem;
+      }
+
+      .contact-box{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      nav{
+        flex-direction:column;
+        gap:10px;
+        border-radius:25px;
+      }
+
+      .hero h2{
+        font-size:2.4rem;
+      }
+
+      .title{
+        font-size:2.2rem;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- PARTICLES -->
+
+  <div class="particles">
+    <span style="left:10%;animation-delay:0s;"></span>
+    <span style="left:20%;animation-delay:2s;"></span>
+    <span style="left:30%;animation-delay:4s;"></span>
+    <span style="left:40%;animation-delay:1s;"></span>
+    <span style="left:50%;animation-delay:3s;"></span>
+    <span style="left:60%;animation-delay:5s;"></span>
+    <span style="left:70%;animation-delay:2s;"></span>
+    <span style="left:80%;animation-delay:6s;"></span>
+    <span style="left:90%;animation-delay:4s;"></span>
+  </div>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h1>MoonLight Events</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h2>Creating Magical Moments ✨</h2>
+
+      <p>
+        Premium Event Management Services in Titwala.
+        Weddings, Birthdays, Corporate Events,
+        DJ Nights & Luxury Decorations.
+      </p>
+
+      <div class="btns">
+
+        <a href="https://wa.me/919167468804"
+        class="btn primary">
+        Book Now
+        </a>
+
+        <a href="#gallery"
+        class="btn secondary">
+        Explore Events
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <h2 class="title">Our Services</h2>
+
+    <div class="services-grid">
+
+      <div class="service glass">
+        <i class="fa-solid fa-ring"></i>
+        <h3>Wedding Events</h3>
+        <p>
+          Premium wedding planning with luxury stage,
+          lighting and beautiful decorations.
+        </p>
+      </div>
+
+      <div class="service glass">
+        <i class="fa-solid fa-cake-candles"></i>
+        <h3>Birthday Parties</h3>
+        <p>
+          Creative birthday themes, balloons,
+          music and complete event setup.
+        </p>
+      </div>
+
+      <div class="service glass">
+        <i class="fa-solid fa-music"></i>
+        <h3>DJ & Sound</h3>
+        <p>
+          Professional DJ, sound system,
+          lights and entertainment setup.
+        </p>
+      </div>
+
+      <div class="service glass">
+        <i class="fa-solid fa-building"></i>
+        <h3>Corporate Events</h3>
+        <p>
+          Stylish business events, launches,
+          seminars and office parties.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+
+    <h2 class="title">Event Gallery</h2>
+
+    <div class="gallery">
+
+      <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- REVIEWS -->
+
+  <section id="reviews">
+
+    <h2 class="title">Google Reviews ⭐</h2>
+
+    <div class="reviews">
+
+      <div class="review glass">
+        <div class="stars">★★★★★</div>
+        <p>
+          Amazing decorations and management.
+          Everything was perfectly organized.
+        </p>
+      </div>
+
+      <div class="review glass">
+        <div class="stars">★★★★★</div>
+        <p>
+          Professional team and excellent sound setup.
+          Highly recommended.
+        </p>
+      </div>
+
+      <div class="review glass">
+        <div class="stars">★★★★★</div>
+        <p>
+          Best event planners in Titwala.
+          Loved the lighting and atmosphere.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="title">Contact Us</h2>
+
+    <div class="contact-box">
+
+      <div class="info glass">
+
+        <h3>MoonLight Events</h3>
+
+        <p>
+          <i class="fa-solid fa-location-dot"></i>
+          Shop No 14, Maha Ganpati Mandir Chauk,
+          Sadhana App, Titwala East
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone"></i>
+          +91 91674 68804
+        </p>
+
+        <p>
+          <i class="fa-brands fa-whatsapp"></i>
+          WhatsApp Available
+        </p>
+
+        <p>
+          ⭐ 4.9 Rating with 93+ Reviews
+        </p>
+
+      </div>
+
+      <iframe
+      src="https://maps.google.com/maps?q=Titwala&t=&z=13&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 MoonLight Events • Designed with ❤️
+  </footer>
+
+  <!-- WHATSAPP BUTTON -->
+
+  <a href="https://wa.me/919167468804"
+  class="whatsapp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>
